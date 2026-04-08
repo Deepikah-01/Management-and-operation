@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="dashboard-header animate-fade-in-up">
+    <div>
+        <h2 class="dashboard-title">System Telemetry</h2>
+        <p style="color: var(--text-muted);">Real-time monitoring and historical log access.</p>
+    </div>
+    <a href="{{ url_for('generate') }}" class="btn"><i class="fas fa-plus"></i> New AQIA Protocol</a>
+</div>
+
+<div class="kpi-grid animate-fade-in-up animate-delay-1">
+    <div class="kpi-card">
+        <div class="kpi-title">Global OEE</div>
+        <div class="kpi-value">92.4%</div>
+        <canvas id="chartOEE" width="200" height="60" style="margin-top:10px;"></canvas>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-title">Cpk Stability</div>
+        <div class="kpi-value">1.68</div>
+        <canvas id="chartCpk" width="200" height="60" style="margin-top:10px;"></canvas>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-title">IoT Nodes Active</div>
+        <div class="kpi-value">1,402</div>
+        <p style="color: #4cd137; font-size: 0.8rem; margin-top:10px;"><i class="fas fa-arrow-up"></i> 100% Operational</p>
+    </div>
+</div>
+
+<div class="bento-grid">
+    <div class="panel animate-fade-in-up animate-delay-2">
+        <h3 class="table-header"><i class="fas fa-database"></i> Recent Generations</h3>
+        {% if procedures %}
+            <div class="table-row" style="color: var(--text-muted); border: none; font-size: 0.8rem; text-transform: uppercase;">
+                <div>Protocol Name</div>
+                <div>Timestamp</div>
+                <div>Action</div>
+            </div>
+            {% for proc in procedures %}
+            <div class="table-row">
+                <div style="font-weight: 600; color: var(--text-white);">{{ proc['title'] }}</div>
+                <div style="color: var(--text-muted);">{{ proc['created_at'][:16] }}</div>
+                <div><a href="{{ url_for('view_report', id=proc['id']) }}" class="btn-secondary" style="padding: 5px 10px; font-size:0.8rem;">Review</a></div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p style="color: var(--text-muted); margin-top: 20px;">No records found. Awaiting input.</p>
+        {% endif %}
+    </div>
+    <div class="panel animate-fade-in-up animate-delay-3">
+        <h3 class="table-header"><i class="fas fa-shield-alt"></i> Security & Compliance</h3>
+        <p style="color: var(--text-muted); margin-top: 15px; font-size:0.9rem;">
+            ISO 9001: <span style="color: #4cd137;">Verified</span><br><br>
+            IATF 16949: <span style="color: #4cd137;">Verified</span><br><br>
+            FDA Part 11: <span style="color: var(--primary-gold);">Validating</span><br><br>
+            System Status: 100% Encrypted
+        </p>
+    </div>
+</div>
+
+<script>
+    // Mock sparkline charts
+    const ctx1 = document.getElementById('chartOEE').getContext('2d');
+    new Chart(ctx1, {
+        type: 'line',
+        data: { labels: ['1','2','3','4','5','6'], datasets: [{ data: [88,89,88,91,92,92.4], borderColor: '#D4AF37', borderWidth: 2, tension: 0.4, pointRadius: 0 }] },
+        options: { plugins: {legend:{display:false}}, scales: {x:{display:false}, y:{display:false}} }
+    });
+    const ctx2 = document.getElementById('chartCpk').getContext('2d');
+    new Chart(ctx2, {
+        type: 'line',
+        data: { labels: ['1','2','3','4','5','6'], datasets: [{ data: [1.4,1.5,1.55,1.6,1.62,1.68], borderColor: '#FFF', borderWidth: 2, tension: 0.4, pointRadius: 0 }] },
+        options: { plugins: {legend:{display:false}}, scales: {x:{display:false}, y:{display:false}} }
+    });
+</script>
+{% endblock %}

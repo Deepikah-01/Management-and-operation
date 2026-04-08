@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AQIA - Enterprise Quality Framework</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Load CDN Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="enterprise-body">
+    <div class="alerts-container">
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for message in messages %}
+              <div class="flash">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+    </div>
+
+    {% if session.get('user_id') %}
+    <!-- Enterprise App Layout -->
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-cube" style="color: var(--primary-gold);"></i> AQIA
+            </div>
+            <nav class="sidebar-nav">
+                <a href="{{ url_for('dashboard') }}" class="sidebar-link"><i class="fas fa-chart-line"></i> Center Telemetry</a>
+                <a href="{{ url_for('generate') }}" class="sidebar-link"><i class="fas fa-brain"></i> AQIA Engine</a>
+                <a href="{{ url_for('logout') }}" class="sidebar-link" style="margin-top: auto;"><i class="fas fa-power-off"></i> Terminate Session</a>
+            </nav>
+            <div class="sidebar-footer">
+                <p>OEE Status: <span style="color: #4cd137;">Optimum</span></p>
+                <p>Ping: 12ms</p>
+            </div>
+        </aside>
+        <main class="main-content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    {% else %}
+        <!-- Auth Layout -->
+        {% block auth_content %}{% endblock %}
+    {% endif %}
+</body>
+</html>

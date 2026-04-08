@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="dashboard-header animate-fade-in-up">
+    <div>
+        <h2 class="dashboard-title">System Output Verification</h2>
+    </div>
+    <div>
+        <a href="{{ url_for('dashboard') }}" class="btn-secondary btn" style="margin-right:15px;">Back completely</a>
+        <button onclick="downloadPDF()" class="btn"><i class="fas fa-file-pdf"></i> Export Documentation</button>
+    </div>
+</div>
+
+<div class="panel animate-fade-in-up animate-delay-1" id="report-content-wrapper" style="padding:0;">
+    {{ procedure['content']|safe }}
+</div>
+
+<script>
+    function downloadPDF() {
+        const element = document.getElementById('report-content-wrapper');
+        const opt = {
+            margin:       0.5,
+            filename:     'AQIA_{{ procedure["title"] }}.pdf',
+            image:        { type: 'jpeg', quality: 0.98 },
+            html2canvas:  { scale: 2 },
+            jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+        };
+        html2pdf().set(opt).from(element).save();
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<div id="loader-overlay">
+    <div class="spinner"></div>
+    <h2 style="letter-spacing:2px; font-weight:300;">AQIA ENGINE PROCESSING</h2>
+    <p style="color: var(--text-muted); margin-top:10px;">Running Digital Twin Monte Carlo Simulations...</p>
+</div>
+
+<div class="dashboard-header animate-fade-in-up">
+    <div>
+        <h2 class="dashboard-title">AQIA Core Integration</h2>
+        <p style="color: var(--text-muted);">Input manufacturing parameters to simulate and generate a framework.</p>
+    </div>
+</div>
+
+<div class="panel animate-fade-in-up animate-delay-1" style="max-width: 900px;">
+    <form method="POST" id="generate-form">
+        <div class="aqia-form-grid">
+            <div class="aqia-input-block">
+                <label class="aqia-label">Product Constraints</label>
+                <input type="text" name="product_name" class="aqia-input" required placeholder="e.g. Solid State Battery Modules">
+            </div>
+            <div class="aqia-input-block">
+                <label class="aqia-label">Regulatory Mandates</label>
+                <input type="text" name="standards" class="aqia-input" required placeholder="e.g. IATF 16949, ISO 26262">
+            </div>
+            <div class="aqia-input-block">
+                <label class="aqia-label">Raw Material Synthesis (BOM)</label>
+                <textarea name="materials" class="aqia-input" required placeholder="Describe core materials..."></textarea>
+            </div>
+            <div class="aqia-input-block">
+                <label class="aqia-label">Digital Twin Parameter</label>
+                <textarea name="digital_twin" class="aqia-input" required placeholder="Environmental conditions to simulate (e.g., Cleanroom class 1000, 20% RH)"></textarea>
+            </div>
+        </div>
+        <button type="submit" class="btn" style="width: 100%; margin-top:20px; font-size:1.1rem; padding: 15px;"><i class="fas fa-cogs"></i> Initialize Quality Intelligence</button>
+    </form>
+</div>
+
+<script>
+    document.getElementById('generate-form').addEventListener('submit', function() {
+        document.getElementById('loader-overlay').style.display = 'flex';
+    });
+</script>
+{% endblock %}
